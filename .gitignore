@@ -1,0 +1,26 @@
+
+# Playwright
+node_modules/
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/playwright/.auth/
+
+# Local environment
+.env
+
+
+
+# Generated Playwright and Allure output
+/allure-results/
+/reports/
+/custom-report/
+!/allure-results/
+!/allure-results/.gitkeep
+!/reports/
+!/reports/.gitkeep
+!/custom-report/
+!/custom-report/.gitkeep
+!/test-results/
+!/test-results/.gitkeep

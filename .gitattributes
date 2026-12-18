@@ -1,0 +1,5 @@
+* text=auto
+docker-entrypoint.sh text eol=1f
+Dockerfile text eol=1f
+*.sh text eol=1f
+*.bash text eol=1f
