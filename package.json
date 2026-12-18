@@ -25,7 +25,7 @@
   "scripts": {
     "test:api": "playwright test --grep @api",
     "test:web": "playwright test --grep @web",
-    "test:master": "playwright test --grep @master",
+    "test:main": "playwright test --grep @main",
     "test:sanity": "playwright test --grep @sanity",
     "test:regression": "playwright test --grep @regression",
     "test:e2e": "playwright test --grep @e2e",
