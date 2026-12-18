@@ -15,7 +15,13 @@ export class AdminCustomersPage {
     async openAndFilterByEmail(email: string): Promise<void> {
         await this.page.goto(`${process.env.ADMIN_APP_URL || 'http://localhost/opencart/upload/admin/index.php'}?route=customer/customer&user_token=${await this.userToken()}`);
         await this.emailFilter.fill(email);
-        await this.filterButton.click();
+        await Promise.all([
+            this.page.waitForResponse(response =>
+                response.url().includes('route=customer/customer.list') && response.status() === 200
+            ),
+            this.filterButton.click(),
+        ]);
+        await this.page.locator('table').filter({ hasText: 'Customer Name' }).waitFor({ state: 'visible' });
     }
 
     private async userToken(): Promise<string> {
@@ -26,6 +32,11 @@ export class AdminCustomersPage {
     /** Returns whether exactly one matching customer row is present. */
     async hasUniqueCustomer(email: string): Promise<boolean> {
         const rows = this.page.locator('table tbody tr').filter({ hasText: email });
+        try {
+            await rows.first().waitFor({ state: 'attached', timeout: 5_000 });
+        } catch {
+            return false;
+        }
         return await rows.count() === 1;
     }
 

@@ -34,9 +34,13 @@ export class RegistrationPage {
         await this.firstNameField.fill(firstName);
         await this.lastNameField.fill(lastName);
         await this.emailField.fill(email);
-        await this.telephoneField.fill(telephone);
+        if (await this.telephoneField.isVisible()) {
+            await this.telephoneField.fill(telephone);
+        }
         await this.passwordField.fill(password);
-        await this.passwordConfirmField.fill(password);
+        if (await this.passwordConfirmField.isVisible()) {
+            await this.passwordConfirmField.fill(password);
+        }
         await this.privacyPolicyCheckbox.check();
         await this.submitButton.click();
     }
