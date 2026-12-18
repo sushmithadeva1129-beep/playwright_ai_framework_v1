@@ -58,6 +58,7 @@ jobs:
         run: npx playwright install --with-deps
 
       - name: ⚙️ Create .env File
+        shell: pwsh
         run: Copy-Item .env.example .env
 
       - name: 🧪 Run Playwright Tests

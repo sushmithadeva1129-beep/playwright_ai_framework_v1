@@ -1,6 +1,20 @@
 import { test, expect } from '../../fixtures/pageFixtures';
 import { RandomDataUtil } from '../../utils/dataGenerator';
 import { executeQuery } from '../../utils/dbClient';
+import dotenv from 'dotenv';
+
+dotenv.config();
+
+const requiresLocalOpenCartStack =
+    !process.env.WEB_APP_URL?.includes('localhost') ||
+    !process.env.ADMIN_APP_URL ||
+    !process.env.DB_HOST ||
+    !process.env.DB_NAME;
+
+test.skip(
+    Boolean(process.env.CI) && requiresLocalOpenCartStack,
+    'DB E2E requires a provisioned local OpenCart frontend, admin portal, and MySQL database.',
+);
 
 test('Newly registered customer matches frontend, admin, and MySQL @master @db @e2e', async ({
     page,
